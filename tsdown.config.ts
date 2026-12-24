@@ -1,5 +1,5 @@
 /**
- * Independent tsdown preset for the dsh-perm-gate client half, mirroring
+ * Independent tsdown preset for the dsh-perm-gate-en client half, mirroring
  * deepseek-harness/packages/client/tsdown.client.ts semantics:
  *
  * - browser half: src/client/index.ts -> lib/client.js (CJS, browser) with the
@@ -7,7 +7,7 @@
  *   table. The node half stays on plain `tsc` (lib/index.js + .d.ts).
  *
  * The browser bundle is served by dsh-client-modules at
- * /plugins/dsh-perm-gate/client.js; every @deepseek-ai/* value import must be
+ * /plugins/dsh-perm-gate-en/client.js; every @deepseek-ai/* value import must be
  * a platform module (external) or an inline-safe wire layer — this client half
  * only type-imports @deepseek-ai/* packages (erased before the gate), and the
  * purity gate below enforces that.
@@ -15,7 +15,7 @@
 import type { UserConfig } from 'tsdown'
 
 /** Plugin id stamped into the loader handoff. */
-const PLUGIN_ID = 'dsh-perm-gate'
+const PLUGIN_ID = 'dsh-perm-gate-en'
 
 /** The module specifiers the shell shares into the frozen module table. */
 const PLATFORM_MODULES = [
