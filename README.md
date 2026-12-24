@@ -1,4 +1,10 @@
-# dsh-perm-gate
+# dsh-perm-gate-en
+
+> English-label fork of [drscrewdriver/dsh-perm-gate](https://github.com/drscrewdriver/dsh-perm-gate):
+> the five Auto review permission tiers (names and descriptions) are in English
+> instead of Chinese. Everything else, including the internal `dsh-perm-gate`
+> settings namespace, is unchanged, so existing settings carry over. Do not
+> install both packages in the same profile.
 
 <p align="center" dir="auto">
   <a href="https://dshfind.com/zh/plugins/drscrewdriver/dsh-perm-gate?ref=badge" rel="nofollow"><img src="https://raw.githubusercontent.com/drscrewdriver/dsh-perm-gate/HEAD/assets/dshfind-card.svg" alt="dshfind - dsh-perm-gate" data-canonical-src="https://dshfind.com/api/badge/drscrewdriver/dsh-perm-gate" style="max-width: 100%;"></a>
@@ -132,7 +138,7 @@ never silently turns off.
 Requires an existing [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) installation.
 
 ```sh
-dsh plugin --profile web add dsh-perm-gate
+dsh plugin --profile web add dsh-perm-gate-en
 ```
 
 Full install, upgrade, migration and troubleshooting steps live in the
@@ -179,7 +185,7 @@ Add the plugin to `cordis.yml`:
 
 ```yaml
 - id: dsh-perm-gate
-  name: dsh-perm-gate
+  name: dsh-perm-gate-en
   config:
     rulesFile: ./permissions.yaml   # optional; defaults to $DSH_HOME/perm-gate/rules.yml
     dshHome: $DSH_HOME              # root pinned for protected-target checks
@@ -324,7 +330,7 @@ sees it among its Chinese built-in labels until the host localizes plugin tier n
 The **icon** is a different story. The composer's glyph map is closed, and its own comment states
 the rule: *host-configured names outside the design set get none.* `permissive` is a built-in
 value, so Auto review already has a shield+eye glyph; `permissive-full` gets the same glyph only
-because `npx dsh-perm-gate-patch-glyph` adds it to that map. That patch edits a **host**
+because `npx dsh-perm-gate-en-patch-glyph` adds it to that map. That patch edits a **host**
 package, so it is lost on every DSH upgrade — see
 [After a DSH upgrade](./INSTALL.md#after-a-dsh-upgrade-re-apply-the-composer-glyph-patch).
 
@@ -332,7 +338,7 @@ In `cordis.yml`:
 
 ```yaml
 - id: dsh-perm-gate
-  name: dsh-perm-gate
+  name: dsh-perm-gate-en
   config:
     rulesFile: ./permissions.yaml
     defaultAction: ask

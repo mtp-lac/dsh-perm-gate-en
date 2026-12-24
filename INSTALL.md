@@ -32,8 +32,8 @@ exists so a version you pin stays meaningful per line.
 
 | Your DSH | Install |
 |----------|---------|
-| `0.1.2-alpha.1` or newer (incl. `0.1.5-rc.2`) | `dsh plugin --profile web add dsh-perm-gate` (tag `latest`) |
-| up to `0.1.1-rc.2` | `dsh plugin --profile web add dsh-perm-gate@legacy` |
+| `0.1.2-alpha.1` or newer (incl. `0.1.5-rc.2`) | `dsh plugin --profile web add dsh-perm-gate-en` (tag `latest`) |
+| up to `0.1.1-rc.2` | not served by this fork; use upstream `dsh plugin --profile web add dsh-perm-gate@legacy` |
 
 DSH does not enforce `engines.dsh`, so the tags are the selection mechanism rather
 than a compatibility gate. See [RELEASING.md](./RELEASING.md) for why one artifact
@@ -42,7 +42,7 @@ covers both lines and how the tags are published.
 ## Install with the official CLI
 
 ```sh
-dsh plugin --profile web add dsh-perm-gate
+dsh plugin --profile web add dsh-perm-gate-en
 ```
 
 This pulls the published package, applies its `cordis.patch.yml` (the Auto review
@@ -67,7 +67,7 @@ Add the plugin to your profile's `cordis.yml`:
 
 ```yaml
 - id: dsh-perm-gate
-  name: dsh-perm-gate
+  name: dsh-perm-gate-en
   config:
     rulesFile: ./permissions.yaml   # optional; defaults to $DSH_HOME/perm-gate/rules.yml
     dshHome: $DSH_HOME              # root pinned for protected-target checks
@@ -104,8 +104,8 @@ That patch edits a **host** file, so a DSH upgrade or reinstall erases it. Upgra
 (`name:` / `description:` in `cordis.patch.yml`) ships inside the package.
 
 ```sh
-npx dsh-perm-gate-patch-glyph            # apply the patch
-npx dsh-perm-gate-patch-glyph --check    # report only; exits 1 if the glyph is gone
+npx dsh-perm-gate-en-patch-glyph            # apply the patch
+npx dsh-perm-gate-en-patch-glyph --check    # report only; exits 1 if the glyph is gone
 dsh profile reload --profile web
 ```
 
@@ -196,7 +196,7 @@ sure no later plugin overwrites `presets`.
 **Auto review (elevated access) lost its icon in the composer.**
 A DSH upgrade or reinstall replaced the host bundle the glyph was patched into;
 re-running the plugin install will not bring it back. Run
-`npx dsh-perm-gate-patch-glyph` and reload. The tier itself is
+`npx dsh-perm-gate-en-patch-glyph` and reload. The tier itself is
 unaffected — its label and its gating keep working without the patch.
 
 **`--list` reports `ruleCount: 0` although my rules file exists.**
@@ -219,7 +219,7 @@ in the tier named by the `permission.defaultPreset` setting.
 
 **Settings card shows "Settings namespace unavailable".**
 The plugin is not assembled into the active profile. Run
-`dsh plugin --profile web add dsh-perm-gate` and reload.
+`dsh plugin --profile web add dsh-perm-gate-en` and reload.
 
 **Selecting `ja` / `ko` fails with `locale "<id>" is not registered`.**
 Official DSH exposes only `zh` / `en` through `LocaleRuntime`. See the

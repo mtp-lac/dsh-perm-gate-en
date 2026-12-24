@@ -1,4 +1,4 @@
-# dsh-perm-gate profile patch.
+# dsh-perm-gate-en profile patch (English-label fork of dsh-perm-gate).
 #
 # Two jobs:
 # 1) Add the plugin's own "Auto review" session approval tiers to the DSH
@@ -102,4 +102,4 @@
 
 - insert:
     - id: dsh-perm-gate
-      name: dsh-perm-gate
+      name: dsh-perm-gate-en

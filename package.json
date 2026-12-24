@@ -1,11 +1,11 @@
 {
-  "name": "dsh-perm-gate",
+  "name": "dsh-perm-gate-en",
   "version": "5.10.85",
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
     "tag": "latest"
   },
-  "description": "DSH permission-gate for the DeepSeek Harness 0.1.5 line: a single self-sufficient, deterministic-first, fail-closed gate covering P0 hard-deny -> P1 session grant -> P2 static rule (allow/deny) chain -> P3 optional LLM semantic classifier -> P4 ask, with command whitelist/blacklist.",
+  "description": "English-label fork of dsh-perm-gate: DSH permission-gate for the DeepSeek Harness 0.1.5 line: a single self-sufficient, deterministic-first, fail-closed gate covering P0 hard-deny -> P1 session grant -> P2 static rule (allow/deny) chain -> P3 optional LLM semantic classifier -> P4 ask, with command whitelist/blacklist.",
   "type": "module",
   "files": [
     "lib",
@@ -68,8 +68,8 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "dsh-perm-gate": "lib/cli.js",
-    "dsh-perm-gate-patch-glyph": "scripts/patch-permission-glyph.mjs"
+    "dsh-perm-gate-en": "lib/cli.js",
+    "dsh-perm-gate-en-patch-glyph": "scripts/patch-permission-glyph.mjs"
   },
   "engines": {
     "node": ">=24",
@@ -127,9 +127,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/drscrewdriver/dsh-perm-gate.git"
+    "url": "git+https://github.com/mtp-lac/dsh-perm-gate-en.git"
   },
-  "homepage": "https://github.com/drscrewdriver/dsh-perm-gate#readme",
+  "homepage": "https://github.com/mtp-lac/dsh-perm-gate-en#readme",
   "keywords": [
     "dsh",
     "dsh-plugin",
